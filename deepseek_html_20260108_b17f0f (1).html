@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>なぜ日本食は海外でも受け入れられるのか | 中学生の調べ学習</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        /* リセットと基本設定 */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Noto Sans JP', sans-serif;
+            line-height: 1.7;
+            color: #333;
+            background-color: #faf8f5; /* 薄いベージュ */
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* セクション共通スタイル */
+        section {
+            padding: 60px 0;
+            border-bottom: 1px solid #e0d8cf;
+        }
+        
+        /* 見出しスタイル */
+        h1 {
+            font-size: 2.5rem;
+            color: #1a3d5f; /* 紺色 */
+            text-align: center;
+            margin-bottom: 20px;
+            padding-top: 20px;
+        }
+        
+        h2 {
+            font-size: 1.8rem;
+            color: #2c5530; /* 深緑 */
+            margin-bottom: 25px;
+            padding-left: 15px;
+            border-left: 5px solid #b03a48; /* 赤系アクセント */
+        }
+        
+        h3 {
+            font-size: 1.5rem;
+            color: #1a3d5f;
+            margin: 25px 0 15px;
+        }
+        
+        /* トップセクション */
+        #top {
+            text-align: center;
+            padding: 80px 0 40px;
+            background: linear-gradient(to bottom, #faf8f5, #fff);
+            border-bottom: 2px solid #e0d8cf;
+        }
+        
+        .main-title {
+            font-size: 3rem;
+            color: #b03a48; /* 和風の赤 */
+            margin-bottom: 15px;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.1);
+        }
+        
+        .subtitle {
+            font-size: 1.3rem;
+            color: #555;
+            max-width: 800px;
+            margin: 0 auto 40px;
+        }
+        
+        .top-image {
+            width: 100%;
+            max-height: 400px;
+            object-fit: cover;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            margin: 30px 0;
+            opacity: 0;
+            transition: opacity 1s ease-in-out;
+        }
+        
+        .top-image.loaded {
+            opacity: 1;
+        }
+        
+        /* 本文スタイル */
+        p {
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+        }
+        
+        .intro-text {
+            font-size: 1.2rem;
+            background-color: rgba(255, 255, 255, 0.8);
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+        }
+        
+        /* 理由セクションの装飾 */
+        .reason-box {
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+            margin-bottom: 30px;
+        }
+        
+        /* 画像スタイル */
+        .content-image {
+            width: 100%;
+            max-height: 350px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin: 20px 0;
+            display: block;
+        }
+        
+        /* 箇条書きスタイル */
+        ul {
+            margin: 20px 0 20px 30px;
+        }
+        
+        li {
+            margin-bottom: 10px;
+            padding-left: 10px;
+        }
+        
+        /* 画像説明 */
+        .image-caption {
+            text-align: center;
+            font-size: 0.9rem;
+            color: #666;
+            margin-top: 10px;
+            font-style: italic;
+        }
+        
+        .image-source {
+            font-size: 0.8rem;
+            color: #888;
+            display: block;
+            margin-top: 5px;
+        }
+        
+        /* まとめセクション */
+        #summary {
+            background-color: rgba(255, 255, 255, 0.9);
+            border-radius: 10px;
+            padding: 40px;
+            margin-top: 30px;
+        }
+        
+        .highlight {
+            background-color: rgba(176, 58, 72, 0.1);
+            padding: 25px;
+            border-radius: 8px;
+            border-left: 4px solid #b03a48;
+            margin: 25px 0;
+        }
+        
+        /* フッター */
+        footer {
+            text-align: center;
+            padding: 40px 0;
+            color: #666;
+            font-size: 0.9rem;
+        }
+        
+        .reference {
+            background-color: #f5f5f5;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 20px;
+            text-align: left;
+        }
+        
+        /* ナビゲーション（ページ内リンク） */
+        .page-nav {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin: 30px 0;
+        }
+        
+        .nav-button {
+            background-color: #1a3d5f;
+            color: white;
+            padding: 12px 20px;
+            border-radius: 30px;
+            text-decoration: none;
+            transition: all 0.3s;
+            font-weight: 500;
+        }
+        
+        .nav-button:hover {
+            background-color: #b03a48;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 10px rgba(0,0,0,0.1);
+        }
+        
+        /* レスポンシブデザイン */
+        @media (max-width: 768px) {
+            h1 { font-size: 2rem; }
+            .main-title { font-size: 2.2rem; }
+            h2 { font-size: 1.5rem; }
+            
+            section {
+                padding: 40px 0;
+            }
+            
+            .reason-box {
+                padding: 20px;
+            }
+            
+            #top {
+                padding: 50px 0 30px;
+            }
+            
+            .page-nav {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .nav-button {
+                width: 80%;
+                text-align: center;
+            }
+            
+            .content-image {
+                max-height: 250px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            body {
+                padding: 0 15px;
+            }
+            
+            .main-title {
+                font-size: 1.8rem;
+            }
+            
+            .subtitle {
+                font-size: 1.1rem;
+            }
+            
+            .content-image {
+                max-height: 200px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- トップページセクション -->
+    <section id="top">
+        <h1 class="main-title">なぜ日本食は海外でも受け入れられるのか</h1>
+        <p class="subtitle">日本食が世界で愛される3つの理由をわかりやすく解説。調べ学習や授業の資料に最適です。</p>
+        
+        <div class="page-nav">
+            <a href="#intro" class="nav-button">はじめに</a>
+            <a href="#reason-taste" class="nav-button">理由①：味の特徴</a>
+            <a href="#reason-look" class="nav-button">理由②：見た目の美しさ</a>
+            <a href="#reason-health" class="nav-button">理由③：健康食文化</a>
+            <a href="#summary" class="nav-button">まとめ</a>
+        </div>
+        
+        <img src="https://www.free-materials.com/adm/wp-content/uploads/2022/12/adpIMG_9029-.jpg" 
+             alt="色とりどりの日本食の盛り合わせ（刺身、天ぷら、煮物など）" 
+             class="top-image" 
+             id="mainImage">
+        <p class="image-caption">
+            色鮮やかで美しい日本食の例
+            <span class="image-source">出典: フリー素材ドットコム (Free-Materials.com)</span>
+        </p>
+    </section>
+
+    <!-- 導入セクション -->
+    <section id="intro">
+        <h2>世界中で愛される日本食</h2>
+        <div class="intro-text">
+            <p>日本食は、海外の多くの国で親しまれ、高い評価を受けています。寿司や天ぷら、ラーメンなどは世界中で知られており、日本食レストランは多くの国で見かけることができます。</p>
+            <p>2013年には「和食；日本人の伝統的な食文化」としてユネスコの世界無形文化遺産に登録されました。これは、日本食がただの「料理」ではなく、日本の伝統や文化を表す貴重なものだと認められたことを意味します。</p>
+            <p>では、なぜ日本食はこれほどまでに海外の人々に受け入れられているのでしょうか？その理由を3つのポイントから見ていきましょう。</p>
+        </div>
+    </section>
+
+    <!-- 理由①: 繊細な「味」の特徴 -->
+    <section id="reason-taste">
+        <h2>理由①：素材の味を大切にする繊細な味付け</h2>
+        <div class="reason-box">
+            <p>日本食が海外で評価される第一の理由は、<strong>素材の味を生かした繊細な味付け</strong>にあります。</p>
+            
+            <img src="https://t3.ftcdn.net/jpg/03/14/42/36/360_F_314423614_d5Dh4bnWR1OqNEQaQARf7Qgo7qd8ydUS.jpg" 
+                 alt="日本料理のだしと調味料（昆布、かつお節、醤油など）" 
+                 class="content-image">
+            <p class="image-caption">
+                日本料理の基本となるだしと調味料
+                <span class="image-source">出典: Adobe Stock</span>
+            </p>
+            
+            <h3>だしのうま味</h3>
+            <p>日本食では、昆布やかつお節などから取った「だし」を大切にしています。だしを使うことで、塩や醤油などの調味料をたくさん使わなくても、深いうま味を出すことができます。</p>
+            
+            <h3>素材本来の味を楽しむ</h3>
+            <p>新鮮な魚の刺身や、季節の野菜を蒸したり煮たりした料理では、食材が持っている本来の味を楽しむことができます。強い香辛料で味をごまかすのではなく、素材そのものの味を大切にしている点が、多くの海外の人々に好まれています。</p>
+            
+            <div class="highlight">
+                <p><strong>ポイント：</strong> 日本食は「引き算」の調理法と言われることもあります。必要ないものを加えず、素材そのものが持つ良さを最大限に引き出すことを重視しています。</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 理由②: 美しい「見た目」 -->
+    <section id="reason-look">
+        <h2>理由②：五感で楽しむ美しい見た目</h2>
+        <div class="reason-box">
+            <p>日本食は味だけでなく、<strong>見た目の美しさ</strong>も大切にしています。「目でも楽しむ」という考え方が、海外の人々の心を捉えています。</p>
+            
+            <img src="https://www.free-materials.com/adm/wp-content/uploads/2021/09/0adpDSC_1329-.jpg" 
+                 alt="美しく盛り付けられた日本食（漆器に盛られた料理）" 
+                 class="content-image">
+            <p class="image-caption">
+                季節感を意識した日本食の盛り付け
+                <span class="image-source">出典: フリー素材ドットコム (Free-Materials.com)</span>
+            </p>
+            
+            <h3>「五色」を意識した盛り付け</h3>
+            <p>日本料理では昔から、青・黄・赤・白・黒の「五色」をバランスよく使うことが良いとされています。</p>
+            
+            <ul>
+                <li><strong>青/緑</strong>：青菜、きゅうり、枝豆など</li>
+                <li><strong>黄</strong>：卵、かぼちゃ、レモンなど</li>
+                <li><strong>赤</strong>：にんじん、トマト、鮭など</li>
+                <li><strong>白</strong>：ご飯、大根、豆腐など</li>
+                <li><strong>黒</strong>：海苔、ごま、しいたけなど</li>
+            </ul>
+            
+            <h3>季節感の表現</h3>
+            <p>日本食では、器や盛り付け方で季節を表現することもあります。例えば、春には桜の花をあしらったり、秋には紅葉をイメージした器を使ったりします。このような細かい心配りも、日本食の魅力の一つです。</p>
+        </div>
+    </section>
+
+    <!-- 理由③: バランスの良い「健康」 -->
+    <section id="reason-health">
+        <h2>理由③：栄養バランスに優れた健康的な食文化</h2>
+        <div class="reason-box">
+            <p>三つ目の理由は、日本食が<strong>健康的で栄養バランスに優れている</strong>点です。世界的に健康志向が高まる中、この特徴は特に注目されています。</p>
+            
+            <img src="https://gigaplus.makeshop.jp/cotogoto/site_data/cabinet/special_issue/kihon/washoku/ichijuissai/_MG_6061.jpg" 
+                 alt="栄養バランスの取れた一汁三菜の和定食" 
+                 class="content-image">
+            <p class="image-caption">
+                一汁三菜の基本的な和食の形式
+                <span class="image-source">出典: コトゴト</span>
+            </p>
+            
+            <h3>「一汁三菜」のバランス</h3>
+            <p>伝統的な日本食は「一汁三菜」が基本です。これは、ご飯（主食）に汁物１品とおかず３品（主菜１品＋副菜２品）を組み合わせた形式です。この組み合わせにより、自然と栄養バランスが整います。</p>
+            
+            <h3>油を控えた調理法</h3>
+            <p>日本料理には、煮る・蒸す・焼く・生で食べるなどの調理法が多く、揚げ物以外では油をあまり使いません。このため、カロリーを控えめにしながらも、栄養をしっかり取ることができます。</p>
+            
+            <div class="highlight">
+                <p><strong>健康のポイント：</strong> 日本食には発酵食品（味噌、納豆、醤油など）が多く、食物繊維が豊富な食材もよく使われます。これらは腸内環境を整え、健康維持に役立つと言われています。</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- まとめ・今後の広がり -->
+    <section id="summary">
+        <h2>まとめ：日本食が世界に広がる理由</h2>
+        
+        <p>日本食が海外でも受け入れられる理由をまとめると、次の3点が重要なポイントになります。</p>
+        
+        <ol style="margin: 25px 0 25px 30px;">
+            <li><strong>繊細な味</strong>：だしを活用し、素材の味を生かした調理法</li>
+            <li><strong>美しい見た目</strong>：五色を意識した盛り付けと季節感の表現</li>
+            <li><strong>健康的なバランス</strong>：一汁三菜の形式と油を控えた調理法</li>
+        </ol>
+        
+        <p>海外で提供されている日本食の中には、現地の人の好みに合わせて味付けが変わっているものもありますが、それも日本食が世界中に受け入れられるために必要な変化だと言えるでしょう。</p>
+        
+        <div class="highlight">
+            <p>日本食は、単なる「料理」ではなく、日本の自然を尊重する心、季節を感じる感性、バランスを大切にする考え方など、日本の文化そのものを表しています。これからも、日本食は世界の人々に日本の良さを伝える大切な文化として、さらに広がっていくでしょう。</p>
+        </div>
+        
+        <div class="page-nav">
+            <a href="#top" class="nav-button">ページトップに戻る</a>
+        </div>
+    </section>
+
+    <!-- フッター -->
+    <footer>
+        <p>このページは、宮地宏輔の「なぜ日本食は海外でも受け入れられるのか」の内容を解説したサイトです。</p>
+        
+        <div class="reference">
+            <p><strong>参考資料・出典</strong></p>
+            <p>・本文の内容は、宮地宏輔の「なぜ日本食は海外でも受け入れられるのか」をもとに作成されました。</p>
+            <p>・使用画像の出典:</p>
+            <ul style="margin-left: 20px;">
+                <li>トップ画像：フリー素材ドットコム (Free-Materials.com)</li>
+                <li>だし画像：Adobe Stock</li>
+                <li>盛り付け画像：フリー素材ドットコム (Free-Materials.com)</li>
+                <li>一汁三菜画像：コトゴト</li>
+            </ul>
+            <p>・フォント: <a href="https://fonts.google.com/noto/specimen/Noto+Sans+JP" target="_blank">Google Noto Sans JP</a></p>
+        </div>
+        
+        <p style="margin-top: 30px;">制作日: 2025/01/08 | ©宮地 宏輔　このホームページはAIを使用して作成されました</p>
+    </footer>
+
+    <script>
+        // スムーズスクロールの実装
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 20,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // 画像のフェードイン効果
+        document.addEventListener('DOMContentLoaded', function() {
+            // メイン画像のロードを待ってフェードイン
+            const mainImage = document.getElementById('mainImage');
+            if (mainImage.complete) {
+                mainImage.classList.add('loaded');
+            } else {
+                mainImage.addEventListener('load', function() {
+                    mainImage.classList.add('loaded');
+                });
+            }
+            
+            // その他の画像も同様に処理
+            const images = document.querySelectorAll('img:not(#mainImage)');
+            images.forEach(img => {
+                if (img.complete) {
+                    img.style.opacity = '1';
+                } else {
+                    img.style.opacity = '0';
+                    img.style.transition = 'opacity 0.8s ease-in-out';
+                    img.addEventListener('load', function() {
+                        this.style.opacity = '1';
+                    });
+                }
+            });
+            
+            // セクション表示時の効果（簡易版）
+            const observerOptions = {
+                threshold: 0.1
+            };
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, observerOptions);
+            
+            // セクション要素にアニメーション用のスタイルを設定
+            const sections = document.querySelectorAll('section');
+            sections.forEach(section => {
+                section.style.opacity = '0';
+                section.style.transform = 'translateY(20px)';
+                section.style.transition = 'opacity 0.5s ease-out, transform 0.5s ease-out';
+                observer.observe(section);
+            });
+        });
+    </script>
+</body>
+</html>
